@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "profile_vault",
+      "front_man": "profile_vault_assistant",
+      "aliases": [
+        "profile_vault",
+        "profile_vault_assistant"
+      ],
+      "url": "profile_vault"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

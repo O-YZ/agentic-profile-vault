@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "baltic_civic_fund",
+      "front_man": "baltic_funder_assistant",
+      "aliases": [
+        "baltic_civic_fund",
+        "baltic_funder_assistant"
+      ],
+      "url": "baltic_civic_fund"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

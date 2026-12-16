@@ -1,0 +1,14 @@
+﻿# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Dependencies, virtualenvs & secrets
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.env.*

@@ -1,0 +1,82 @@
+{
+  "brand": "Profile Vault & Auto-Mapper",
+  "networks": [
+    {
+      "name": "profile_vault",
+      "front_man": "profile_vault_assistant",
+      "hocon": "./profile_vault.network.json",
+      "description": "Manage a local profile vault with user-controlled privacy toggles, auto-map shared fields to grant or form requirements, and save reviewable application packets.",
+      "tags": [
+        "agentified-website",
+        "profile-vault"
+      ],
+      "sample_queries": [
+        "What is missing for the Baltic Civic Demo Fund grant?",
+        "What profile fields are currently shared vs. private in my vault?",
+        "Map my vault against: project name, problem and solution, location, budget, repo link, timeline, impact metric.",
+        "Can you turn on sharing for my contact email?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:8081"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only explicitly approved partner origins in allowed_peers after visitor consent, plus page-local vault actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "profile_vault",
+    "front_man": "profile_vault_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1b365d"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "profile_vault",
+        "front_man": "profile_vault_assistant",
+        "aliases": [
+          "profile_vault",
+          "profile_vault_assistant"
+        ],
+        "url": "profile_vault"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_vault_state",
+      "update_profile_vault",
+      "map_target_requirements",
+      "save_application_packet",
+      "clear_application_packets"
+    ]
+  }
+}

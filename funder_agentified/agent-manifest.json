@@ -1,0 +1,77 @@
+{
+  "brand": "Baltic Civic Demo Fund Assistant",
+  "networks": [
+    {
+      "name": "baltic_civic_fund",
+      "front_man": "baltic_funder_assistant",
+      "hocon": "./baltic_civic_fund.network.json",
+      "description": "Demo funder assistant listing the 7 required fields for the Open Civic Infrastructure Micro-Grant (Demo) and submitting confirmed applications in page memory.",
+      "tags": [
+        "agentified-website",
+        "demo-funder"
+      ],
+      "sample_queries": [
+        "What are the 7 required fields for the Baltic Civic Demo Fund grant?",
+        "Does this site have other grant programs?",
+        "Submit an application for Civic Air Map.",
+        "Can you store submissions permanently on a backend server?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "baltic_civic_fund",
+    "front_man": "baltic_funder_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1b365d"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "baltic_civic_fund",
+        "front_man": "baltic_funder_assistant",
+        "aliases": [
+          "baltic_civic_fund",
+          "baltic_funder_assistant"
+        ],
+        "url": "baltic_civic_fund"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_grant_requirements",
+      "submit_grant_application"
+    ]
+  }
+}

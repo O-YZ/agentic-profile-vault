@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Baltic Civic Demo Fund (Demo)</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <span class="demo-badge">DEMO SITE · FICTIONAL FUNDER FOR TESTING</span>
+      <h1>Baltic Civic Demo Fund</h1>
+      <p class="subtitle">
+        Simulated grant portal for testing agentic application flows. All submissions stay in page memory only—no backend or external database.
+      </p>
+    </div>
+  </header>
+
+  <main class="wrap grid">
+    <section class="card" aria-labelledby="grant-title">
+      <h2 id="grant-title">Open Civic Infrastructure Micro-Grant (Demo)</h2>
+      <p class="muted">
+        Supports open-source civic tools, neighborhood monitoring, and public-interest data projects in the Baltic region.
+      </p>
+      <h3>Required Application Fields (7)</h3>
+      <ol id="req-list" class="req-list">
+        <li>project name</li>
+        <li>problem and solution</li>
+        <li>location</li>
+        <li>budget</li>
+        <li>repo link</li>
+        <li>timeline</li>
+        <li>impact metric</li>
+      </ol>
+      <p class="note">
+        Note: This demo funder lists only this single grant and does not invent or offer other grant programs.
+      </p>
+    </section>
+
+    <section class="card" aria-labelledby="apply-title">
+      <h2 id="apply-title">Apply to Open Civic Infrastructure Micro-Grant</h2>
+      <form id="app-form" class="form">
+        <label>
+          Project Name *
+          <input type="text" name="projectName" required />
+        </label>
+        <label>
+          Problem and Solution *
+          <textarea name="problemSolution" rows="3" required></textarea>
+        </label>
+        <label>
+          Location *
+          <input type="text" name="location" required />
+        </label>
+        <label>
+          Budget *
+          <input type="text" name="budget" required />
+        </label>
+        <label>
+          Repo Link *
+          <input type="url" name="repoLink" placeholder="https://github.com/..." required />
+        </label>
+        <label>
+          Timeline *
+          <input type="text" name="timeline" required />
+        </label>
+        <label>
+          Impact Metric *
+          <input type="text" name="impactMetric" required />
+        </label>
+        <button type="submit" id="review-btn" class="btn">Review Application</button>
+      </form>
+
+      <div id="review-panel" class="review-panel hidden" aria-live="polite">
+        <h3>Review Before Submitting</h3>
+        <dl id="review-summary"></dl>
+        <div class="actions">
+          <button type="button" id="confirm-submit-btn" class="btn">Confirm &amp; Submit (In-Memory)</button>
+          <button type="button" id="edit-btn" class="btn btn-secondary">Back to Edit</button>
+        </div>
+      </div>
+
+      <div id="status-msg" class="status" role="status"></div>
+    </section>
+
+    <section class="card full-width" aria-labelledby="subs-title">
+      <h2 id="subs-title">Session Submissions (Page Memory Only)</h2>
+      <ul id="submissions-list" class="subs-list">
+        <li class="muted">No demo submissions in this session yet.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script type="module" src="./script.js"></script>
+</body>
+</html>

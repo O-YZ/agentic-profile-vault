@@ -1,0 +1,148 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Baltic Civic Demo Fund (Demo)</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="header-badges">
+        <span class="demo-badge">DEMO SITE &middot; FICTIONAL FUNDER</span>
+        <span class="privacy-badge">PRIVACY-FIRST &middot; NO PERSONAL CONTACT REQUIRED</span>
+      </div>
+      <h1>Baltic Civic Demo Fund</h1>
+      <p class="subtitle">
+        Simulated grant portal for testing cross-site agentic application flows. All submissions stay in page memory only&mdash;no backend or external database.
+      </p>
+      <div class="hero-metrics">
+        <div class="metric-chip">
+          <span class="metric-label">Program</span>
+          <span class="metric-value">Open Civic Infrastructure</span>
+        </div>
+        <div class="metric-chip">
+          <span class="metric-label">Required Fields</span>
+          <span class="metric-value">7 Structured Fields</span>
+        </div>
+        <div class="metric-chip">
+          <span class="metric-label">Storage Mode</span>
+          <span class="metric-value">Ephemeral Session Memory</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap grid">
+    <section class="card" aria-labelledby="grant-title">
+      <div class="card-kicker">Grant Call &middot; Baltic Region</div>
+      <h2 id="grant-title">Open Civic Infrastructure Micro-Grant (Demo)</h2>
+      <p class="muted">
+        Supports open-source civic tools, neighborhood monitoring, and public-interest data projects across the Baltic region.
+      </p>
+      <h3>Required Application Fields (7)</h3>
+      <ol id="req-list" class="req-list">
+        <li>project name</li>
+        <li>problem and solution</li>
+        <li>location</li>
+        <li>budget</li>
+        <li>repo link</li>
+        <li>timeline</li>
+        <li>impact metric</li>
+      </ol>
+      <div class="note">
+        <strong>Privacy &amp; Scope Note:</strong> Personal contact emails are intentionally excluded from required intake fields. This demo funder lists only this single grant and does not invent or offer other grant programs.
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="apply-title">
+      <div class="card-kicker">Direct Intake or Agent Handoff</div>
+      <h2 id="apply-title">Apply to Open Civic Infrastructure Micro-Grant</h2>
+      <form id="app-form" class="form">
+        <label>
+          <span>Project Name <span class="req-star">*</span></span>
+          <input type="text" name="projectName" placeholder="e.g., Profile Vault & Auto-Mapper" required />
+        </label>
+        <label>
+          <span>Problem and Solution <span class="req-star">*</span></span>
+          <textarea name="problemSolution" rows="3" placeholder="Describe the civic problem and your open-source solution..." required></textarea>
+        </label>
+        <div class="form-row-2">
+          <label>
+            <span>Location <span class="req-star">*</span></span>
+            <input type="text" name="location" placeholder="e.g., Riga, Latvia / Baltic Region" required />
+          </label>
+          <label>
+            <span>Budget <span class="req-star">*</span></span>
+            <input type="text" name="budget" placeholder="e.g., EUR 4,500" required />
+          </label>
+        </div>
+        <label>
+          <span>Repo Link <span class="req-star">*</span></span>
+          <input type="url" name="repoLink" placeholder="https://github.com/..." required />
+        </label>
+        <div class="form-row-2">
+          <label>
+            <span>Timeline <span class="req-star">*</span></span>
+            <input type="text" name="timeline" placeholder="e.g., 8 weeks (Q1 2027)" required />
+          </label>
+          <label>
+            <span>Impact Metric <span class="req-star">*</span></span>
+            <input type="text" name="impactMetric" placeholder="e.g., 250 civic applicants onboarded" required />
+          </label>
+        </div>
+        <button type="submit" id="review-btn" class="btn">Review Application</button>
+      </form>
+
+      <div id="review-panel" class="review-panel hidden" aria-live="polite">
+        <h3>Review Before Submitting</h3>
+        <dl id="review-summary"></dl>
+        <div class="actions">
+          <button type="button" id="confirm-submit-btn" class="btn">Confirm &amp; Submit (In-Memory)</button>
+          <button type="button" id="edit-btn" class="btn btn-secondary">Back to Edit</button>
+        </div>
+      </div>
+
+      <div id="status-msg" class="status" role="status"></div>
+    </section>
+
+    <section class="card full-width" aria-labelledby="subs-title">
+      <div class="section-head">
+        <div>
+          <div class="card-kicker">Live Intake Feed</div>
+          <h2 id="subs-title">Session Submissions (Page Memory Only)</h2>
+        </div>
+        <span class="pill-live">In-Memory Ledger</span>
+      </div>
+      <ul id="submissions-list" class="subs-list">
+        <li class="muted">No demo submissions in this session yet.</li>
+      </ul>
+    </section>
+
+    <section id="assistant" class="card full-width assistant" aria-labelledby="assistant-heading">
+      <div class="section-head">
+        <div>
+          <div class="card-kicker">Agentic Web Endpoint</div>
+          <h2 id="assistant-heading">Ask Baltic Civic Demo Fund</h2>
+        </div>
+        <span class="pill-bridge">Cross-Site Bridge Ready</span>
+      </div>
+      <p class="muted">I can list the 7 required fields for the Open Civic Infrastructure Micro-Grant (Demo) and help prepare a submission after your confirmation.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant&hellip; If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./script.js"></script>
+</body>
+</html>

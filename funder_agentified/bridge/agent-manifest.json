@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "baltic_civic_fund"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}
