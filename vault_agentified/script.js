@@ -201,7 +201,8 @@ function persistState() {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch {
-    // Ignore storage quota errors
+    setStatus("Changes could not be saved. Check browser storage before reloading.");
+    throw new Error("Vault storage unavailable.");
   }
 }
 
