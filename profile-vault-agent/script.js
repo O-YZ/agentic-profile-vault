@@ -115,8 +115,8 @@ function loadState() {
   }
 }
 
-let state = loadState();
 let pendingModalPayload = null;
+let state = loadState();
 
 function formatDraftSummary(targetName, mapped, missing, extraNote) {
   const mappedLines = mapped.map((m) => `- ${m.requirement}: ${m.value}`);
