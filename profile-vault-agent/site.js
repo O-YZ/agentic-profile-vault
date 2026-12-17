@@ -1,7 +1,7 @@
 import { App } from "./script.js";
 
 export class AssistantMount {
-  static GREETING = "I can check your local Profile Vault, update profile fields or sharing toggles, map shared fields to target requirements, and save reviewable application packets.";
+  static GREETING = "I can check your local Profile Vault, update profile fields, map shared fields to target requirements, and save reviewable application packets.";
 
   static DIALOGS = {
     "save_application_packet": {
