@@ -536,7 +536,7 @@ function openPacketModal(targetName, requiredFieldsText, notes) {
   const gapInput = document.getElementById("modal-gap-answer");
 
   if (!modal || !sharedList || !gapsList) {
-    return commitSavePacket(targetName, requiredFieldsText, notes);
+    throw new Error("Packet review unavailable. Nothing saved.");
   }
 
   const mapping = computeMapping(targetName, requiredFieldsText, notes);

@@ -90,7 +90,7 @@ export class AssistantMount {
     } else if (typeof AssistantMount.defaultReview === "function") {
       confirmed = await AssistantMount.defaultReview(items);
     } else {
-      confirmed = true;
+      confirmed = false;
     }
     AssistantMount.keepFocusInChat();
     return confirmed;
