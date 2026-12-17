@@ -654,8 +654,7 @@ export const App = {
           targetName: pkt.targetName,
           createdAt: pkt.createdAt,
           mappedCount: pkt.mappedCount,
-          missingCount: pkt.missingCount,
-          draftSummary: pkt.draftSummary
+          missingCount: pkt.missingCount
         }))
       };
     },
