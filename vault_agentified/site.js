@@ -1,7 +1,7 @@
 import { App } from "./script.js";
 
 export class AssistantMount {
-  static GREETING = "I can check your local Profile Vault, update profile fields or sharing toggles, map shared fields to target requirements, and save reviewable application packets.";
+  static GREETING = "I can check your local Profile Vault, update profile fields, map shared fields to target requirements, and save reviewable application packets.";
 
   static DIALOGS = {
     "save_application_packet": {
@@ -90,7 +90,7 @@ export class AssistantMount {
     } else if (typeof AssistantMount.defaultReview === "function") {
       confirmed = await AssistantMount.defaultReview(items);
     } else {
-      confirmed = true;
+      confirmed = false;
     }
     AssistantMount.keepFocusInChat();
     return confirmed;
@@ -98,21 +98,29 @@ export class AssistantMount {
 
   static async consent(info) {
     if (typeof AssistantMount.defaultConsent !== "function") {
-      return "allow";
+      return "decline";
     }
     const answer = AssistantMount.defaultConsent(info);
-    AssistantMount.focusConsentCard();
+    AssistantMount.focusConsentCard(info.requestText);
     const decision = await answer;
     AssistantMount.keepFocusInChat();
-    return decision;
+    return decision === "allow" ? "allow" : "decline";
   }
 
-  static focusConsentCard() {
+  static focusConsentCard(requestText) {
     const cards = document.querySelectorAll("#ns-msgs .ns-consent");
     const card = cards[cards.length - 1];
     const title = card ? card.querySelector(".ns-consent-title") : null;
     if (!title) {
       return;
+    }
+    // Each grant request needs a fresh decision on the full text.
+    card.querySelector('[data-d="always"]')?.remove();
+    const request = card.querySelector(".ns-consent-req");
+    if (request && requestText) {
+      request.textContent = requestText;
+      request.style.whiteSpace = "pre-wrap";
+      request.style.overflowWrap = "anywhere";
     }
     card.setAttribute("role", "group");
     card.setAttribute("aria-label", title.textContent);

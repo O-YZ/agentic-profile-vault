@@ -23,7 +23,6 @@ class BridgeActions {
         "Submit a grant application to the Baltic Civic Demo Fund. Opens a confirmation window on the funder site; do not pass personal contact emails or phone numbers.",
       effect: "irreversible",
       availability: "bridge",
-      confirmsInWindow: true,
       callerOrigins: ["http://127.0.0.1:8080"],
       inputSchema: {
         type: "object",

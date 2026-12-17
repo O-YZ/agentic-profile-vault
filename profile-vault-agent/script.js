@@ -115,8 +115,8 @@ function loadState() {
   }
 }
 
-let state = loadState();
 let pendingModalPayload = null;
+let state = loadState();
 
 function formatDraftSummary(targetName, mapped, missing, extraNote) {
   const mappedLines = mapped.map((m) => `- ${m.requirement}: ${m.value}`);
@@ -201,7 +201,8 @@ function persistState() {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch {
-    // Ignore storage quota errors
+    setStatus("Changes could not be saved. Check browser storage before reloading.");
+    throw new Error("Vault storage unavailable.");
   }
 }
 
@@ -536,7 +537,7 @@ function openPacketModal(targetName, requiredFieldsText, notes) {
   const gapInput = document.getElementById("modal-gap-answer");
 
   if (!modal || !sharedList || !gapsList) {
-    return commitSavePacket(targetName, requiredFieldsText, notes);
+    throw new Error("Packet review unavailable. Nothing saved.");
   }
 
   const mapping = computeMapping(targetName, requiredFieldsText, notes);
@@ -654,8 +655,7 @@ export const App = {
           targetName: pkt.targetName,
           createdAt: pkt.createdAt,
           mappedCount: pkt.mappedCount,
-          missingCount: pkt.missingCount,
-          draftSummary: pkt.draftSummary
+          missingCount: pkt.missingCount
         }))
       };
     },

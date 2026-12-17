@@ -152,10 +152,16 @@ if (typeof document !== "undefined") {
     setStatus("Review your application details before confirming.");
   });
 
-  editBtn?.addEventListener("click", () => {
+  function invalidateReview() {
+    if (!pendingDraft) return;
+    pendingDraft = null;
     reviewPanel.classList.add("hidden");
+    reviewSummary.textContent = "";
     setStatus("Editing application.");
-  });
+  }
+
+  form?.addEventListener("input", invalidateReview);
+  editBtn?.addEventListener("click", invalidateReview);
 
   confirmBtn?.addEventListener("click", () => {
     if (!pendingDraft) return;
