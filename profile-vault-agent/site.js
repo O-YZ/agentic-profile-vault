@@ -98,21 +98,29 @@ export class AssistantMount {
 
   static async consent(info) {
     if (typeof AssistantMount.defaultConsent !== "function") {
-      return "allow";
+      return "decline";
     }
     const answer = AssistantMount.defaultConsent(info);
-    AssistantMount.focusConsentCard();
+    AssistantMount.focusConsentCard(info.requestText);
     const decision = await answer;
     AssistantMount.keepFocusInChat();
-    return decision;
+    return decision === "allow" ? "allow" : "decline";
   }
 
-  static focusConsentCard() {
+  static focusConsentCard(requestText) {
     const cards = document.querySelectorAll("#ns-msgs .ns-consent");
     const card = cards[cards.length - 1];
     const title = card ? card.querySelector(".ns-consent-title") : null;
     if (!title) {
       return;
+    }
+    // Each grant request needs a fresh decision on the full text.
+    card.querySelector('[data-d="always"]')?.remove();
+    const request = card.querySelector(".ns-consent-req");
+    if (request && requestText) {
+      request.textContent = requestText;
+      request.style.whiteSpace = "pre-wrap";
+      request.style.overflowWrap = "anywhere";
     }
     card.setAttribute("role", "group");
     card.setAttribute("aria-label", title.textContent);
